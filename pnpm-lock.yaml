@@ -249,7 +249,10 @@ importers:
         version: 9.25.1(jiti@2.6.1)
       eslint-config-next:
         specifier: 15.5.3
-        version: 15.5.3(eslint@9.25.1(jiti@2.6.1))(typescript@5.7.3)
+        version: 15.5.3(eslint@9.25.1(jiti@2.4.2))(typescript@5.7.3)
+      sass:
+        specifier: ^1.97.3
+        version: 1.97.3
       typescript:
         specifier: ^5
         version: 5.7.3
@@ -9858,6 +9861,12 @@ packages:
   sass@1.97.1:
     resolution: {integrity: sha512-uf6HoO8fy6ClsrShvMgaKUn14f2EHQLQRtpsZZLeU/Mv0Q1K5P0+x2uvH6Cub39TVVbWNSrraUhDAoFph6vh0A==}
     engines: {node: '>=14.0.0'}
+    hasBin: true
+
+  sass@1.97.3:
+    resolution:
+      { integrity: sha512-fDz1zJpd5GycprAbu4Q2PV/RprsRtKC/0z82z0JLgdytmcq0+ujJbJ/09bPGDxCLkKY3Np5cRAOcWiVkLXJURg== }
+    engines: { node: '>=14.0.0' }
     hasBin: true
 
   sax@1.4.1:
@@ -20219,7 +20228,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 15.5.7
       '@next/swc-win32-x64-msvc': 15.5.7
       '@playwright/test': 1.55.0
-      sass: 1.97.1
+      sass: 1.97.3
       sharp: 0.34.5
     transitivePeerDependencies:
       - '@babel/core'
@@ -21952,7 +21961,14 @@ snapshots:
       source-map-js: 1.2.1
     optionalDependencies:
       '@parcel/watcher': 2.5.1
-    optional: true
+
+  sass@1.97.3:
+    dependencies:
+      chokidar: 4.0.3
+      immutable: 5.0.3
+      source-map-js: 1.2.1
+    optionalDependencies:
+      '@parcel/watcher': 2.5.1
 
   sass@1.97.1:
     dependencies:
@@ -23331,9 +23347,9 @@ snapshots:
     optionalDependencies:
       '@types/node': 22.19.9
       fsevents: 2.3.3
-      jiti: 2.6.1
-      less: 4.4.2
-      sass: 1.83.4
+      jiti: 2.4.2
+      less: 4.2.2
+      sass: 1.97.3
       sass-embedded: 1.93.2
       terser: 5.44.1
       tsx: 4.19.4
