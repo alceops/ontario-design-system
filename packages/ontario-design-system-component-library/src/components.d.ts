@@ -26,7 +26,7 @@ import { FooterSocialLinksProps } from "./components/ontario-footer/components";
 import { ApplicationHeaderInfo, LanguageToggleOptions, OntarioHeaderType } from "./components/ontario-header/ontario-header.interface";
 import { IconColour, IconSize } from "./components/ontario-icon/icon.types";
 import { HeaderLanguageToggleEventDetails } from "./utils/events/common-events.interface";
-import { PageAlertType } from "./components/ontario-page-alert/ontario-page-alert.interface";
+import { PageAlertType } from "./components/ontario-page-alert/ontario-page-alert.types";
 import { RadioOption } from "./components/ontario-radio-buttons/radio-option.interface";
 import { TableColumnOptions, TableRowOptions } from "./components/ontario-table/table.interface";
 import { TaskStatuses } from "./utils/common/task-statuses.enum";
@@ -53,7 +53,7 @@ export { FooterSocialLinksProps } from "./components/ontario-footer/components";
 export { ApplicationHeaderInfo, LanguageToggleOptions, OntarioHeaderType } from "./components/ontario-header/ontario-header.interface";
 export { IconColour, IconSize } from "./components/ontario-icon/icon.types";
 export { HeaderLanguageToggleEventDetails } from "./utils/events/common-events.interface";
-export { PageAlertType } from "./components/ontario-page-alert/ontario-page-alert.interface";
+export { PageAlertType } from "./components/ontario-page-alert/ontario-page-alert.types";
 export { RadioOption } from "./components/ontario-radio-buttons/radio-option.interface";
 export { TableColumnOptions, TableRowOptions } from "./components/ontario-table/table.interface";
 export { TaskStatuses } from "./utils/common/task-statuses.enum";
@@ -580,11 +580,6 @@ export namespace Components {
           * @example <ontario-header-overflow-menu 	menu-items='[{ 		"title": "Link 1", 		"href": "/link-1" 		"linkIsActive": "false" 	},{ 		"title": "Link 2", 		"href": "/link-2" 		"linkIsActive": "false" 	},{ 		"title": "Link 3", 		"href": "/link-3" 		"linkIsActive": "false" 	},{ 		"title": "Link 4", 		"href": "/link-4" 		"linkIsActive": "false" 	}]'> </ontario-header-overflow-menu>
          */
         "menuItems": MenuItem[] | string;
-        /**
-          * Whether Tab from the last menu item should return focus to the trigger button instead of moving to the next menu or next page element.
-          * @default false
-         */
-        "returnFocusToTriggerOnLastTab"?: boolean;
     }
     interface OntarioHintExpander {
         /**
@@ -2729,7 +2724,6 @@ export namespace Components {
     interface OntarioPageAlert {
         /**
           * The main content for the page alert. This can be rendered as either string or HTML content.
-          * @example <ontario-page-alert content="Please look out for an email confirmation with your receipt and order number."> </ontario-page-alert>  or  <ontario-page-alert>  <p>This is a sample page alert component using slots. <a href="#">Learn more</a>.</p> </ontario-page-alert>
          */
         "content": string;
         /**
@@ -2939,9 +2933,8 @@ export namespace Components {
         "taskId": string;
         /**
           * Defines the status of the task, with default set to 'NotStarted'.  Accepts values from `TaskStatuses` enum: `NotStarted`, `InProgress`, `Completed`, etc.
-          * @default TaskStatuses.NotStarted
          */
-        "taskStatus": TaskStatuses;
+        "taskStatus": TaskStatuses | string;
     }
     interface OntarioTaskList {
         /**
@@ -7134,7 +7127,6 @@ declare namespace LocalJSX {
     interface OntarioPageAlert {
         /**
           * The main content for the page alert. This can be rendered as either string or HTML content.
-          * @example <ontario-page-alert content="Please look out for an email confirmation with your receipt and order number."> </ontario-page-alert>  or  <ontario-page-alert>  <p>This is a sample page alert component using slots. <a href="#">Learn more</a>.</p> </ontario-page-alert>
          */
         "content"?: string;
         /**
@@ -7381,9 +7373,8 @@ declare namespace LocalJSX {
         "taskId"?: string;
         /**
           * Defines the status of the task, with default set to 'NotStarted'.  Accepts values from `TaskStatuses` enum: `NotStarted`, `InProgress`, `Completed`, etc.
-          * @default TaskStatuses.NotStarted
          */
-        "taskStatus"?: TaskStatuses;
+        "taskStatus"?: TaskStatuses | string;
     }
     interface OntarioTaskList {
         /**
